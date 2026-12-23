@@ -48,3 +48,5 @@ SHA-256、生成时间与示例数据见 `02-inputs/design/design-manifest.json`
 | `clean-preview-output.txt` | `node ../raw-evidence/preview-smoke.mjs`（`03-reference`；脚本启动 `npm run preview` 于动态构造的回环地址、端口 4327、strictPort） | `GET / -> HTTP_STATUS=200`，HTML 615 字节，`HTML_HAS_ROOT=1`，`HTML_HAS_BUILT_JS=1`，`PREVIEW_STDOUT_NONEMPTY=1`；EXIT 0 |
 
 最终同步只新增这六份日志并更新自检记录、逐文件来源表与本说明，不改应用代码或测试。最终树在交付根再次运行机械自检，详见 `check-package-output.txt`。
+
+提案点名的 `ac2-clean-run.txt` 是上述六份真实日志的逐字汇总（只加分隔标题与脱敏说明），不是一次额外运行；分文件与原命令对应关系仍以上表为准。

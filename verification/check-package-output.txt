@@ -1,13 +1,13 @@
 $ node tools/check-package.mjs
-# cwd: <workspace> (delivery package root, final staged tree)
+# cwd: <workspace> (delivery package root, final committed-tree candidate set)
 # runtime: Node v22.22.2
 # sanitized: workspace path prefixes replaced by <workspace>/; ANSI removed; counts and exit unchanged
 Taohuo Atelier delivery self-check
 root: <workspace>
 runtime: Node v22.22.2
 PASS  required delivery structure exists | 87 required paths
-PASS  publishable candidate walk excludes local/build/dependency paths | 115 candidate files
-PASS  git index contains no dependency/build/local-only path | 115 tracked files
+PASS  publishable candidate walk excludes local/build/dependency paths | 116 candidate files
+PASS  git index contains no dependency/build/local-only path | 116 tracked files
 PASS  tracked tree equals publishable candidate set
 PASS  publishable text contains no machine path, credential token or loopback literal
 PASS  design manifest lists exactly six captures
@@ -36,7 +36,7 @@ PASS  calibration log records final pass and target ids
 PASS  third-party inventory lists every locked npm entry with a declared license | rows=79 lock=79
 PASS  authorization text states original scope, CC BY 4.0 + explicit AI permission, MIT code, OFL fonts and third-party boundary
 PASS  bundled license texts are present and substantive
-PASS  FILE-SOURCES.csv schema has one provenance row per publishable file | rows=115 candidates=115
+PASS  FILE-SOURCES.csv schema has one provenance row per publishable file | rows=116 candidates=116
 PASS  every provenance row has non-empty metadata with valid origin vocabulary
 PASS  verification log verification/catalog-check-output.txt | RESULT: PASS + EXIT=0 + four-items-express + 405.75 + EXIT=0
 PASS  verification log verification/test-output.txt | Test Files  6 passed (6) + Tests  91 passed (91) + EXIT=0

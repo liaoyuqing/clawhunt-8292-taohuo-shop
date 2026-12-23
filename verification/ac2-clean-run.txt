@@ -1,0 +1,174 @@
+# AC2 · 匿名干净克隆实跑汇总（derived from the six actual logs）
+# This is a concatenation of the six real command logs, not a new run and not synthesized output.
+# Clone: public main branch of the repository, taken anonymously into a local clean directory; initial published tree.
+# Runtime: Node v22.22.2 / npm 11.12.1 / Playwright 1.66.0 / Chromium headless zh-CN / Vite 8.4.5.
+# Sanitization: workspace path prefixes replaced with <workspace>/; terminal ANSI codes removed; the numbers, amounts, durations and EXIT codes below were not edited.
+
+==============================================================================
+# source: verification/clean-install-output.txt
+==============================================================================
+$ npm ci
+# cwd: <workspace>/clean/03-reference (fresh anonymous clone of the public repository)
+# runtime: Node v22.22.2 / npm 11.12.1
+# sanitized: workspace path prefixes replaced by <workspace>/; ANSI removed; counts and exit unchanged
+added 53 packages in 2s
+
+13 packages are looking for funding
+  run `npm fund` for details
+EXIT=0
+
+==============================================================================
+# source: verification/clean-test-output.txt
+==============================================================================
+$ npm test
+# cwd: <workspace>/clean/03-reference
+# runtime: Node v22.22.2 / npm 11.12.1
+# sanitized: workspace path prefixes replaced by <workspace>/; ANSI removed; counts and exit unchanged
+> taohuo-atelier-shop@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <workspace>/clean/03-reference
+
+ ✓ src/lib/cart.test.ts (12 tests) 12ms
+ ✓ src/lib/checkout.test.ts (9 tests) 11ms
+ ✓ src/lib/catalogView.test.ts (18 tests) 44ms
+ ✓ src/lib/ids-format.test.ts (9 tests) 17ms
+ ✓ src/lib/pricing.test.ts (21 tests) 49ms
+ ✓ src/lib/shop.test.ts (22 tests) 30ms
+
+ Test Files  6 passed (6)
+      Tests  91 passed (91)
+   Start at  11:41:08
+   Duration  799ms (transform 68%, tests 16%, import 13%, worker 4%)
+
+EXIT=0
+
+==============================================================================
+# source: verification/clean-build-output.txt
+==============================================================================
+$ npm run build
+# cwd: <workspace>/clean/03-reference
+# runtime: Node v22.22.2 / npm 11.12.1
+# sanitized: workspace path prefixes replaced by <workspace>/; ANSI removed; counts and exit unchanged
+> taohuo-atelier-shop@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 45 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.61 kB │ gzip:   0.43 kB
+dist/assets/index-cU6RUmHF.css   61.14 kB │ gzip:  11.97 kB
+dist/assets/index-pyhoVuFi.js   366.41 kB │ gzip: 112.58 kB
+
+✓ built in 725ms
+EXIT=0
+
+==============================================================================
+# source: verification/clean-e2e-output.txt
+==============================================================================
+$ npm run e2e
+# cwd: <workspace>/clean/03-reference
+# runtime: Node v22.22.2 / npm 11.12.1 / Playwright 1.66.0 / Chromium headless zh-CN
+# sanitized: workspace path prefixes replaced by <workspace>/; ANSI removed; counts and exit unchanged
+> taohuo-atelier-shop@1.0.0 e2e
+> playwright test
+
+[WebServer] (node:28956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:27052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 e2e\cart-pricing.spec.ts:4:1 › 详情页：售罄整器禁选并解释原因；可选器型切换四釉两规格，低库存与上限可见 (2.2s)
+  ok  2 e2e\cart-pricing.spec.ts:97:1 › 加购：同 SKU 合并、达到库存上限拒绝、localStorage 持久化、限购提示与移除/清空 (2.9s)
+  ok  3 e2e\cart-pricing.spec.ts:239:3 › 购物袋计价 1：2 件原价 ¥380.00 + 快递 ¥12 = ¥392.00；切自提免运 ¥380.00 (1.3s)
+  ok  4 e2e\cart-pricing.spec.ts:239:3 › 购物袋计价 2：3 件 9 折：¥328.50 − ¥32.85 = ¥295.65 + 运费 ¥12 = ¥307.65 (1.3s)
+  ok  5 e2e\cart-pricing.spec.ts:239:3 › 购物袋计价 3：4 件 9 折：¥437.50 − ¥43.75 = ¥393.75（低于 399）+ 快递 ¥12 = ¥405.75；自提 ¥393.75 (1.2s)
+  ok  6 e2e\cart-pricing.spec.ts:239:3 › 购物袋计价 4：5 件 85 折半分进位：¥547.50 − ¥82.12 = ¥465.38，满 399 快递免运 (1.2s)
+  ok  7 e2e\cart-pricing.spec.ts:239:3 › 购物袋计价 5：4 件跨器型 9 折：¥552.00 − ¥55.20 = ¥496.80，折后满 399 快递免运 (1.3s)
+  ok  8 e2e\cart-pricing.spec.ts:282:1 › 购物袋：全售罄 SKU 被非法注入时会被清出；空车引导回目录 (1.4s)
+  ok  9 e2e\catalog.spec.ts:8:1 › 目录：12 款器型 / 96 SKU，库存三态与整器售罄卡片可见 (1.4s)
+  ok 10 e2e\catalog.spec.ts:53:1 › 目录：搜索、多选釉色、排序、仅看有货同步 URL，刷新/回退/清空皆恢复状态 (2.3s)
+  ok 11 e2e\catalog.spec.ts:133:1 › 目录：深链恢复复合筛选，空结果给可用的清空与建议入口 (2.2s)
+  ok 12 e2e\checkout-order.spec.ts:20:1 › 结算校验：快递三项必填与手机/地址格式；自提免地址，取货人/手机必填且取货窑口有默认有效选项 (3.3s)
+  ok 13 e2e\checkout-order.spec.ts:97:1 › 快递下单：一次成单、逐 SKU 扣库、清空购物袋，确认页刷新保留，回退不回到结算表单且不二次成单 (1.9s)
+  ok 14 e2e\checkout-order.spec.ts:178:1 › 幂等：同一结算页连续 5 次 requestSubmit 只成立 1 单、只扣库 1 次 (1.4s)
+  ok 15 e2e\checkout-order.spec.ts:221:1 › 窑口自提：免运 ¥393.75，回车提交一次成单，确认页保留取货窑口与脱敏手机号 (1.6s)
+  ok 16 e2e\checkout-order.spec.ts:283:1 › 库存冲突：另一标签页扣减后提交，整单不成立、不扣库、购物袋保留；调整后按新数量一次成功 (2.7s)
+
+  16 passed (34.4s)
+EXIT=0
+
+==============================================================================
+# source: verification/clean-check-package-output.txt
+==============================================================================
+$ node tools/check-package.mjs
+# cwd: <workspace>/clean (anonymous clone; initial published tree)
+# runtime: Node v22.22.2
+# sanitized: workspace path prefixes replaced by <workspace>/; ANSI removed; counts and exit unchanged
+Taohuo Atelier delivery self-check
+root: <workspace>
+runtime: Node v22.22.2
+PASS  required delivery structure exists | 87 required paths
+PASS  publishable candidate walk excludes local/build/dependency paths | 109 candidate files
+PASS  git index contains no dependency/build/local-only path | 109 tracked files
+PASS  tracked tree equals publishable candidate set
+PASS  publishable text contains no machine path, credential token or loopback literal
+PASS  design manifest lists exactly six captures
+PASS  PNG design 01-catalog-desktop-1440x900.png | 1440x900 338914B sha256 686cba61ec1de4d6… copy=identical
+PASS  PNG design 02-product-desktop-1440x900.png | 1440x900 296312B sha256 96c7bdfae403c300… copy=identical
+PASS  PNG design 03-cart-desktop-1440x900.png | 1440x900 143685B sha256 39069f6eda958bc7… copy=identical
+PASS  PNG design 04-checkout-desktop-1440x900.png | 1440x900 150669B sha256 a903c840c4a40502… copy=identical
+PASS  PNG design 05-catalog-mobile-390x844.png | 390x844 181256B sha256 5638026f3ad47533… copy=identical
+PASS  PNG design 06-product-mobile-390x844.png | 390x844 139638B sha256 e2d73780db7067b4… copy=identical
+PASS  02-inputs and app catalog are the same data | 3a7a3257c508160f…
+PASS  catalog dimensions: 12 forms × 4 glazes × 2 specs | 12 × 4 × 2 = 96
+PASS  96 unique SKU codes, all eight-combination blocks valid with integer-cent prices and non-negative integer stock | codes=96 combos=96
+PASS  initial stock tri-state = zero 32 / low 9 / plenty 55; in stock 64 | zero=32 low=9 plenty=55 inStock=64
+PASS  R3 thresholds: tiers 5→15% / 3→10% / 0→0%; express ≥39900 cents else 1200; pickup 0; discounted-merchandise basis
+PASS  golden scenarios independently recomputed: at least five, half-up, threshold judged after discount | 5 scenarios
+PASS  design-token core colors are mirrored by runtime CSS variables | 11 core colors
+PASS  runtime loads self-hosted serif/sans subset assets
+PASS  self-hosted font taohuo-serif-sc.woff2 | 377796B wOF2
+PASS  self-hosted font taohuo-sans-sc.woff2 | 290776B wOF2
+PASS  OFL texts included in runtime and provenance
+PASS  rubric has visual 10 + functional 10 + quantitative 10 = 30 unique criteria | {"VIS":10,"FUN":10,"FIN":10}
+PASS  every criterion has expectation, negative evidence, check method and evidence pointer
+PASS  each calibration challenge points at an existing targeted criterion
+PASS  three wrong variants rejected while same predicates pass baseline | CAL-01=wrongShippingBasisBeforeDiscount, CAL-02=wrongAddSoldOut, CAL-03=wrongSubmitNonIdempotent
+PASS  calibration log records final pass and target ids
+PASS  third-party inventory lists every locked npm entry with a declared license | rows=79 lock=79
+PASS  authorization text states original scope, CC BY 4.0 + explicit AI permission, MIT code, OFL fonts and third-party boundary
+PASS  bundled license texts are present and substantive
+PASS  FILE-SOURCES.csv schema has one provenance row per publishable file | rows=109 candidates=109
+PASS  every provenance row has non-empty metadata with valid origin vocabulary
+PASS  verification log verification/catalog-check-output.txt | RESULT: PASS + EXIT=0 + four-items-express + 405.75 + EXIT=0
+PASS  verification log verification/test-output.txt | Test Files  6 passed (6) + Tests  91 passed (91) + EXIT=0
+PASS  verification log verification/build-output.txt | tsc --noEmit + built in + EXIT=0
+PASS  verification log verification/e2e-output.txt | Running 16 tests + 16 passed + EXIT=0
+INFO  clean-clone logs are not present in this initial clone; final sync adds them together
+PASS  README and verification docs explain package, commands, authorization and evidence
+
+Checks passed: 38 / 38
+FAIL 0
+RESULT PASS
+EXIT=0
+
+==============================================================================
+# source: verification/clean-preview-output.txt
+==============================================================================
+$ node ../raw-evidence/preview-smoke.mjs  (spawns npm run preview on loopback port 4327)
+# cwd: <workspace>/clean/03-reference
+# runtime: Node v22.22.2 / npm 11.12.1 / Vite 8.4.5 preview
+# sanitized: workspace path prefixes replaced by <workspace>/; ANSI removed; status and exit unchanged
+preview command spawned on loopback port 4327; strict port enabled
+GET / -> HTTP_STATUS=200
+HTML_BYTES=615
+HTML_HAS_ROOT=1
+HTML_HAS_BUILT_JS=1
+PREVIEW_STDOUT_NONEMPTY=1
+EXIT=0
