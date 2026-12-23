@@ -1,0 +1,9 @@
+$ npm ci
+# cwd: <workspace>/clean/03-reference (fresh anonymous clone of the public repository)
+# runtime: Node v22.22.2 / npm 11.12.1
+# sanitized: workspace path prefixes replaced by <workspace>/; ANSI removed; counts and exit unchanged
+added 53 packages in 2s
+
+13 packages are looking for funding
+  run `npm fund` for details
+EXIT=0

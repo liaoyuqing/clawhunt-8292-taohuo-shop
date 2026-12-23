@@ -1,0 +1,51 @@
+$ node tools/check-package.mjs
+# cwd: <workspace>/clean (anonymous clone; initial published tree)
+# runtime: Node v22.22.2
+# sanitized: workspace path prefixes replaced by <workspace>/; ANSI removed; counts and exit unchanged
+Taohuo Atelier delivery self-check
+root: <workspace>
+runtime: Node v22.22.2
+PASS  required delivery structure exists | 87 required paths
+PASS  publishable candidate walk excludes local/build/dependency paths | 109 candidate files
+PASS  git index contains no dependency/build/local-only path | 109 tracked files
+PASS  tracked tree equals publishable candidate set
+PASS  publishable text contains no machine path, credential token or loopback literal
+PASS  design manifest lists exactly six captures
+PASS  PNG design 01-catalog-desktop-1440x900.png | 1440x900 338914B sha256 686cba61ec1de4d6… copy=identical
+PASS  PNG design 02-product-desktop-1440x900.png | 1440x900 296312B sha256 96c7bdfae403c300… copy=identical
+PASS  PNG design 03-cart-desktop-1440x900.png | 1440x900 143685B sha256 39069f6eda958bc7… copy=identical
+PASS  PNG design 04-checkout-desktop-1440x900.png | 1440x900 150669B sha256 a903c840c4a40502… copy=identical
+PASS  PNG design 05-catalog-mobile-390x844.png | 390x844 181256B sha256 5638026f3ad47533… copy=identical
+PASS  PNG design 06-product-mobile-390x844.png | 390x844 139638B sha256 e2d73780db7067b4… copy=identical
+PASS  02-inputs and app catalog are the same data | 3a7a3257c508160f…
+PASS  catalog dimensions: 12 forms × 4 glazes × 2 specs | 12 × 4 × 2 = 96
+PASS  96 unique SKU codes, all eight-combination blocks valid with integer-cent prices and non-negative integer stock | codes=96 combos=96
+PASS  initial stock tri-state = zero 32 / low 9 / plenty 55; in stock 64 | zero=32 low=9 plenty=55 inStock=64
+PASS  R3 thresholds: tiers 5→15% / 3→10% / 0→0%; express ≥39900 cents else 1200; pickup 0; discounted-merchandise basis
+PASS  golden scenarios independently recomputed: at least five, half-up, threshold judged after discount | 5 scenarios
+PASS  design-token core colors are mirrored by runtime CSS variables | 11 core colors
+PASS  runtime loads self-hosted serif/sans subset assets
+PASS  self-hosted font taohuo-serif-sc.woff2 | 377796B wOF2
+PASS  self-hosted font taohuo-sans-sc.woff2 | 290776B wOF2
+PASS  OFL texts included in runtime and provenance
+PASS  rubric has visual 10 + functional 10 + quantitative 10 = 30 unique criteria | {"VIS":10,"FUN":10,"FIN":10}
+PASS  every criterion has expectation, negative evidence, check method and evidence pointer
+PASS  each calibration challenge points at an existing targeted criterion
+PASS  three wrong variants rejected while same predicates pass baseline | CAL-01=wrongShippingBasisBeforeDiscount, CAL-02=wrongAddSoldOut, CAL-03=wrongSubmitNonIdempotent
+PASS  calibration log records final pass and target ids
+PASS  third-party inventory lists every locked npm entry with a declared license | rows=79 lock=79
+PASS  authorization text states original scope, CC BY 4.0 + explicit AI permission, MIT code, OFL fonts and third-party boundary
+PASS  bundled license texts are present and substantive
+PASS  FILE-SOURCES.csv schema has one provenance row per publishable file | rows=109 candidates=109
+PASS  every provenance row has non-empty metadata with valid origin vocabulary
+PASS  verification log verification/catalog-check-output.txt | RESULT: PASS + EXIT=0 + four-items-express + 405.75 + EXIT=0
+PASS  verification log verification/test-output.txt | Test Files  6 passed (6) + Tests  91 passed (91) + EXIT=0
+PASS  verification log verification/build-output.txt | tsc --noEmit + built in + EXIT=0
+PASS  verification log verification/e2e-output.txt | Running 16 tests + 16 passed + EXIT=0
+INFO  clean-clone logs are not present in this initial clone; final sync adds them together
+PASS  README and verification docs explain package, commands, authorization and evidence
+
+Checks passed: 38 / 38
+FAIL 0
+RESULT PASS
+EXIT=0

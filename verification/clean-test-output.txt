@@ -1,0 +1,23 @@
+$ npm test
+# cwd: <workspace>/clean/03-reference
+# runtime: Node v22.22.2 / npm 11.12.1
+# sanitized: workspace path prefixes replaced by <workspace>/; ANSI removed; counts and exit unchanged
+> taohuo-atelier-shop@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <workspace>/clean/03-reference
+
+ ✓ src/lib/cart.test.ts (12 tests) 12ms
+ ✓ src/lib/checkout.test.ts (9 tests) 11ms
+ ✓ src/lib/catalogView.test.ts (18 tests) 44ms
+ ✓ src/lib/ids-format.test.ts (9 tests) 17ms
+ ✓ src/lib/pricing.test.ts (21 tests) 49ms
+ ✓ src/lib/shop.test.ts (22 tests) 30ms
+
+ Test Files  6 passed (6)
+      Tests  91 passed (91)
+   Start at  11:41:08
+   Duration  799ms (transform 68%, tests 16%, import 13%, worker 4%)
+
+EXIT=0

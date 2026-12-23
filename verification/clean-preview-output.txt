@@ -1,0 +1,11 @@
+$ node ../raw-evidence/preview-smoke.mjs  (spawns npm run preview on loopback port 4327)
+# cwd: <workspace>/clean/03-reference
+# runtime: Node v22.22.2 / npm 11.12.1 / Vite 8.4.5 preview
+# sanitized: workspace path prefixes replaced by <workspace>/; ANSI removed; status and exit unchanged
+preview command spawned on loopback port 4327; strict port enabled
+GET / -> HTTP_STATUS=200
+HTML_BYTES=615
+HTML_HAS_ROOT=1
+HTML_HAS_BUILT_JS=1
+PREVIEW_STDOUT_NONEMPTY=1
+EXIT=0

@@ -1,0 +1,18 @@
+$ npm run build
+# cwd: <workspace>/clean/03-reference
+# runtime: Node v22.22.2 / npm 11.12.1
+# sanitized: workspace path prefixes replaced by <workspace>/; ANSI removed; counts and exit unchanged
+> taohuo-atelier-shop@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 45 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.61 kB │ gzip:   0.43 kB
+dist/assets/index-cU6RUmHF.css   61.14 kB │ gzip:  11.97 kB
+dist/assets/index-pyhoVuFi.js   366.41 kB │ gzip: 112.58 kB
+
+✓ built in 725ms
+EXIT=0

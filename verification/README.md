@@ -19,7 +19,7 @@
 - 部分工具（例如 Vitest）正文会打印运行机器的工程根；发布版日志只把该工作目录前缀替换为 `<workspace>/`，并去掉终端 ANSI 颜色码。
 - 不修改通过数、失败数、金额、用例名、耗时、退出码或命令语义。每条日志的 `EXIT=` 为该次真实命令退出码；未伪造、未拼接未发生的运行。
 - 回环地址在配置中由数值分段动态构造，不写成发布文本；不发布依赖目录、构建产物、浏览器缓存、测试结果原件、本地任务原文与身份文件。
-- 原始文本日志（脱敏前）仅留在本地 `clean/raw-evidence/`，不进入仓库。
+- 原始文本日志（脱敏前）与临时预览脚本仅留在交付工作目录之外的本地证据暂存区；不写入匿名克隆树，不进入仓库。
 
 ## 视口截图证据
 
@@ -36,4 +36,15 @@ SHA-256、生成时间与示例数据见 `02-inputs/design/design-manifest.json`
 
 ## 干净目录匿名复跑
 
-见 `clean-install-output.txt`、`clean-test-output.txt`、`clean-build-output.txt`、`clean-e2e-output.txt`、`clean-check-package-output.txt` 与 `clean-preview-output.txt`：从公开仓库匿名克隆到 `clean/` 后重新安装/单测/构建/浏览器测试/机械自检，每条附真实退出码。发布前这一节随最终日志一起更新。
+以下六份日志来自同一次匿名复跑：`git clone --depth 1 --branch main` 公开仓库到 `clean/`（初始发布树，追踪 109 个文件，HEAD 对应队列首次发布），在该克隆内执行；原始输出存于交付工作目录之外的本地证据暂存区，发布版只把克隆根前缀替换为 `<workspace>/clean/`、`03-reference` 内前缀替换为 `<workspace>/` 并去 ANSI，不改计数、金额、耗时或退出码。
+
+| 干净克隆证据文件 | 命令（克隆内工作目录） | 真实运行结果 |
+| --- | --- | --- |
+| `clean-install-output.txt` | `npm ci`（`03-reference`） | `added 53 packages in 2s`；锁文件 79 条含跨平台可选包，Windows 实际安装 53 包；EXIT 0 |
+| `clean-test-output.txt` | `npm test`（`03-reference`） | Vitest 6 文件、91 用例通过，Duration 799ms；EXIT 0 |
+| `clean-build-output.txt` | `npm run build`（`03-reference`） | `tsc --noEmit` 通过；Vite 8.4.5 转换 45 模块，built in 725ms；EXIT 0 |
+| `clean-e2e-output.txt` | `npm run e2e`（`03-reference`） | Playwright Chromium 真实浏览器 16 用例通过，16 passed (34.4s)，测试自动启动本工程预览；EXIT 0 |
+| `clean-check-package-output.txt` | `node tools/check-package.mjs`（`clean`） | 对初始匿名克隆树机械自检 38 / 38 PASS，FAIL 0；EXIT 0 |
+| `clean-preview-output.txt` | `node ../raw-evidence/preview-smoke.mjs`（`03-reference`；脚本启动 `npm run preview` 于动态构造的回环地址、端口 4327、strictPort） | `GET / -> HTTP_STATUS=200`，HTML 615 字节，`HTML_HAS_ROOT=1`，`HTML_HAS_BUILT_JS=1`，`PREVIEW_STDOUT_NONEMPTY=1`；EXIT 0 |
+
+最终同步只新增这六份日志并更新自检记录、逐文件来源表与本说明，不改应用代码或测试。最终树在交付根再次运行机械自检，详见 `check-package-output.txt`。
