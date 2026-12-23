@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "苔火陶社 · 设计令牌",
+  "version": "1.0.0",
+  "description": "原创虚构手作陶器品牌的视觉系统。颜色与字体运行时变量与 03-reference/src/styles.css 的 :root 定义等值；桌面设计视口 1440×900，手机设计视口 390×844。",
+  "origin": "原创；由本项目作者为 8292 交付包创作，按 CC BY 4.0 授权并附加 AI 训练评测与改写许可。",
+  "meta": {
+    "brand": "苔火陶社",
+    "roman": "TAOHUO ATELIER",
+    "direction": "米白纸底、松烟墨字、苔绿行动、火痕赭点睛；宋体叙事配无衬线数字",
+    "density": "editorial-commerce"
+  },
+  "color": {
+    "paper": {
+      "soft": "#FAF7F0",
+      "base": "#F5F0E6",
+      "deep": "#EAE2D3",
+      "white": "#FFFFFF"
+    },
+    "ink": {
+      "base": "#26231D",
+      "soft": "#5D584D",
+      "faint": "#8C8577"
+    },
+    "moss": {
+      "deep": "#2F3A2A",
+      "base": "#47543C",
+      "soft": "#E3E8D9",
+      "on": "#FBF8F0"
+    },
+    "ember": {
+      "deep": "#7A3220",
+      "base": "#B4553A",
+      "soft": "#F3E1D6",
+      "warm": "#D99A7A"
+    },
+    "glaze": {
+      "snow": "#EBE4D5",
+      "moss": "#6E7C55",
+      "ochre": "#A65C3A",
+      "indigo": "#59636D"
+    },
+    "line": {
+      "subtle": "rgba(38, 35, 29, 0.13)",
+      "strong": "rgba(38, 35, 29, 0.24)"
+    },
+    "semantic": {
+      "background": "#F5F0E6",
+      "surface": "#FAF7F0",
+      "text": "#26231D",
+      "textMuted": "#5D584D",
+      "action": "#47543C",
+      "actionHover": "#2F3A2A",
+      "accent": "#B4553A",
+      "focusRing": "#B4553A",
+      "disabledOpacity": 0.48,
+      "soldOut": "#8C8577",
+      "lowStock": "#B4553A"
+    }
+  },
+  "typography": {
+    "families": {
+      "serif": {
+        "stack": [
+          "Noto Serif SC",
+          "Songti SC",
+          "STSong",
+          "SimSun",
+          "serif"
+        ],
+        "role": "品牌名、标题、器物名与叙事",
+        "selfHostedAsset": "/fonts/taohuo-serif-sc.woff2",
+        "license": "SIL OFL 1.1"
+      },
+      "sans": {
+        "stack": [
+          "Noto Sans SC",
+          "PingFang SC",
+          "Microsoft YaHei",
+          "Helvetica Neue",
+          "sans-serif"
+        ],
+        "role": "正文、按钮、表单与数字",
+        "selfHostedAsset": "/fonts/taohuo-sans-sc.woff2",
+        "license": "SIL OFL 1.1"
+      }
+    },
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "scale": {
+      "display": {
+        "font": "serif",
+        "size": "clamp(2.6rem, 4.8vw, 4.1rem)",
+        "lineHeight": 1.24,
+        "letterSpacing": "0.03em"
+      },
+      "section": {
+        "font": "serif",
+        "size": "clamp(1.8rem, 3vw, 2.5rem)",
+        "lineHeight": 1.35,
+        "letterSpacing": "0.04em"
+      },
+      "productTitle": {
+        "font": "serif",
+        "size": "clamp(2rem, 3.4vw, 3rem)",
+        "lineHeight": 1.2
+      },
+      "stat": {
+        "font": "serif",
+        "size": "29px",
+        "lineHeight": 1.1,
+        "letterSpacing": "0.02em"
+      },
+      "lead": {
+        "font": "sans",
+        "size": "15.5px",
+        "lineHeight": 1.95
+      },
+      "body": {
+        "font": "sans",
+        "size": "16px",
+        "lineHeight": 1.7
+      },
+      "label": {
+        "font": "sans",
+        "size": "12px",
+        "lineHeight": 1.6,
+        "letterSpacing": "0.2em",
+        "case": "uppercase"
+      },
+      "caption": {
+        "font": "sans",
+        "size": "11.5px",
+        "lineHeight": 1.6,
+        "letterSpacing": "0.1em"
+      },
+      "button": {
+        "font": "sans",
+        "size": "14.5px",
+        "lineHeight": 1,
+        "letterSpacing": "0.04em",
+        "weight": 500
+      }
+    },
+    "numeric": {
+      "fontVariant": "tabular-nums",
+      "usage": "价格、库存、件数与订单合计"
+    }
+  },
+  "layout": {
+    "containerMax": 1240,
+    "gutter": {
+      "desktop": 40,
+      "compact": 20
+    },
+    "headerHeight": 82,
+    "promoStripMinHeight": 36,
+    "breakpoints": {
+      "wide": 1120,
+      "medium": 980,
+      "tablet": 820,
+      "mobile": 620,
+      "narrow": 370
+    },
+    "grid": {
+      "catalogDesktop": 4,
+      "catalogWide": 3,
+      "catalogTablet": 2,
+      "catalogMobile": 1,
+      "cardGap": "34px 24px",
+      "variantGlazeColumns": 4,
+      "variantSpecColumns": 2,
+      "checkoutColumns": "minmax(0, 1.15fr) minmax(320px, .85fr)"
+    },
+    "viewport": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "safeArea": {
+      "top": 14,
+      "side": 20,
+      "bottom": 32
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "scale": [
+      2,
+      4,
+      8,
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      26,
+      28,
+      32,
+      34,
+      36,
+      40,
+      46,
+      48,
+      52,
+      56,
+      64,
+      78,
+      80
+    ]
+  },
+  "shape": {
+    "radius": {
+      "none": 0,
+      "xs": 2,
+      "sm": 3,
+      "base": 4,
+      "pill": 999
+    },
+    "borderWidth": {
+      "hairline": 1,
+      "active": 1.5,
+      "focus": 2
+    },
+    "circle": {
+      "bagCount": "50%",
+      "glazeSwatch": "50%"
+    }
+  },
+  "elevation": {
+    "soft": "0 24px 40px -34px rgba(38, 35, 29, 0.42)",
+    "lift": "0 12px 20px -14px rgba(47, 58, 42, 0.8)",
+    "heroArt": "0 28px 22px rgba(31, 27, 22, 0.30)"
+  },
+  "motion": {
+    "fast": "160ms",
+    "base": "200ms",
+    "slow": "320ms",
+    "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+    "reducedMotion": "prefers-reduced-motion: reduce 时禁用位移、过渡与循环动效"
+  },
+  "components": {
+    "button": {
+      "primary": {
+        "bg": "moss",
+        "text": "#FBF8F0",
+        "hover": "moss.deep"
+      },
+      "ghost": {
+        "border": "line.strong",
+        "text": "ink"
+      },
+      "minHeight": 48,
+      "blockMinHeight": 50,
+      "smallMinHeight": 40,
+      "disabled": {
+        "opacity": 0.48,
+        "cursor": "not-allowed"
+      }
+    },
+    "input": {
+      "height": 46,
+      "radius": 3,
+      "border": "line.strong",
+      "focusBorder": "moss",
+      "errorBorder": "ember",
+      "errorMessage": "ember.deep"
+    },
+    "card": {
+      "surface": "#FAF7F0",
+      "radius": 4,
+      "border": "line",
+      "shadow": "elevation.soft",
+      "imageRatio": "4 / 3",
+      "trim": "器物线稿色随釉色变化"
+    },
+    "badge": {
+      "new": "moss",
+      "lowStock": "ember",
+      "soldOut": "ink.faint",
+      "shape": "pill"
+    },
+    "switch": {
+      "track": "moss",
+      "knob": "#FAF7F0",
+      "size": "38×22"
+    },
+    "selection": {
+      "outline": "ember",
+      "offset": 3
+    },
+    "focus": {
+      "outline": "ember",
+      "width": 2,
+      "offset": 3
+    }
+  },
+  "content": "示例文案均为原创虚构；示例姓名、手机号与地址仅用于合成演示，不对应任何真实个人。",
+  "states": {
+    "sku": {
+      "available": {
+        "label": "可购",
+        "rule": "库存 ≥ 3；显示编码、规格、价格、库存"
+      },
+      "lowStock": {
+        "label": "仅余 N 件",
+        "rule": "1 ≤ 库存 ≤ 2；赭石点睛并保留可选"
+      },
+      "soldOut": {
+        "label": "本期售罄",
+        "rule": "库存 = 0 或组合不存在；按钮禁用并写明原因"
+      }
+    },
+    "cart": {
+      "empty": "购物袋还是空的",
+      "nonEmpty": "每行显示器物、釉色、规格、SKU 编码、单价、数量步进与行小计"
+    },
+    "delivery": {
+      "express": "快递配送",
+      "pickup": "窑口自提 · 免运费"
+    },
+    "order": {
+      "confirmed": "订单已确认",
+      "persistence": "确认页刷新仍保留订单"
+    }
+  }
+}

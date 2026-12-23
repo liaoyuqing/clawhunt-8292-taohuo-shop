@@ -1,0 +1,11 @@
+[CAL-01] 折前额免运 -> challenges FIN-02
+  baseline=PASS | wrong-variant=REJECTED
+  correct: discounted=39375 shipping=1200 total=40575 | wrong: discounted=39375 shipping=0 total=39375
+[CAL-02] 售罄仍可加购 -> challenges FUN-03
+  baseline=PASS | wrong-variant=REJECTED
+  sold-out correct added=0 items={} | wrong added=1 items={"TH-B02-SW-01":1}
+[CAL-03] 提交非幂等 -> challenges FIN-09
+  baseline=PASS | wrong-variant=REJECTED
+  correct: orders=1 stock=4 results=ok,duplicate,duplicate,duplicate,duplicate | wrong: orders=5 stock=0 results=ok,ok,ok,ok,ok
+RESULT PASS baseline=3/3 wrong-variants-rejected=3/3
+EXIT=0

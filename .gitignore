@@ -1,0 +1,17 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.vite/
+# local verification workspace and handoff records (not part of the published package)
+clean/
+session-id.txt
+REVIEW.md
+BLOCKER.md
+REQUIREMENT.md
+assets.json
+*.local
+e2e-run.log
+.DS_Store

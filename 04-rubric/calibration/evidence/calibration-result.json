@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "id": "taohuo-8292-calibration",
+    "version": "1.0.0",
+    "method": "baseline must pass; known-wrong variant must fail the same predicate",
+    "executedWith": "v22.22.2"
+  },
+  "summary": {
+    "baselinePass": 3,
+    "baselineTotal": 3,
+    "mutantsPassed": 0,
+    "mutantsTotal": 3
+  },
+  "rows": [
+    {
+      "calibrationId": "CAL-01",
+      "title": "折前额免运",
+      "mutant": "wrongShippingBasisBeforeDiscount",
+      "challengedRubricId": "FIN-02",
+      "correct": {
+        "discounted": 39375,
+        "shipping": 1200,
+        "total": 40575
+      },
+      "wrong": {
+        "discounted": 39375,
+        "shipping": 0,
+        "total": 39375
+      },
+      "baselinePass": true,
+      "mutantPass": false
+    },
+    {
+      "calibrationId": "CAL-02",
+      "title": "售罄仍可加购",
+      "mutant": "wrongAddSoldOut",
+      "challengedRubricId": "FUN-03",
+      "correct": {
+        "soldOut": {
+          "items": {},
+          "added": 0,
+          "reason": "sold-out-or-capped"
+        },
+        "lowStock": {
+          "items": {
+            "TH-C02-MG-02": 2
+          },
+          "added": 2
+        }
+      },
+      "wrong": {
+        "soldOut": {
+          "items": {
+            "TH-B02-SW-01": 1
+          },
+          "added": 1
+        },
+        "lowStock": {
+          "items": {
+            "TH-C02-MG-02": 3
+          },
+          "added": 3
+        }
+      },
+      "baselinePass": true,
+      "mutantPass": false
+    },
+    {
+      "calibrationId": "CAL-03",
+      "title": "提交非幂等",
+      "mutant": "wrongSubmitNonIdempotent",
+      "challengedRubricId": "FIN-09",
+      "correct": {
+        "finalState": {
+          "inventory": {
+            "TH-C01-SW-02": 4
+          },
+          "orders": [
+            {
+              "id": "TF-CAL-0001",
+              "requestKey": "req-cal-fixed",
+              "lines": [
+                {
+                  "sku": "TH-C01-SW-02",
+                  "qty": 2
+                }
+              ]
+            }
+          ],
+          "cart": {}
+        },
+        "results": [
+          "ok",
+          "duplicate",
+          "duplicate",
+          "duplicate",
+          "duplicate"
+        ]
+      },
+      "wrong": {
+        "finalState": {
+          "inventory": {
+            "TH-C01-SW-02": 0
+          },
+          "orders": [
+            {
+              "id": "TF-CAL-0001",
+              "requestKey": "ignored",
+              "lines": [
+                {
+                  "sku": "TH-C01-SW-02",
+                  "qty": 2
+                }
+              ]
+            },
+            {
+              "id": "TF-CAL-0002",
+              "requestKey": "ignored",
+              "lines": [
+                {
+                  "sku": "TH-C01-SW-02",
+                  "qty": 2
+                }
+              ]
+            },
+            {
+              "id": "TF-CAL-0003",
+              "requestKey": "ignored",
+              "lines": [
+                {
+                  "sku": "TH-C01-SW-02",
+                  "qty": 2
+                }
+              ]
+            },
+            {
+              "id": "TF-CAL-0004",
+              "requestKey": "ignored",
+              "lines": [
+                {
+                  "sku": "TH-C01-SW-02",
+                  "qty": 2
+                }
+              ]
+            },
+            {
+              "id": "TF-CAL-0005",
+              "requestKey": "ignored",
+              "lines": [
+                {
+                  "sku": "TH-C01-SW-02",
+                  "qty": 2
+                }
+              ]
+            }
+          ],
+          "cart": {}
+        },
+        "results": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      "baselinePass": true,
+      "mutantPass": false
+    }
+  ]
+}

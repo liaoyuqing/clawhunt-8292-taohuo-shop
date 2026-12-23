@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-23T03:15:27.154Z",
+  "generator": "02-inputs/scripts/capture-design.mjs",
+  "sampleData": {
+    "cart": [
+      {
+        "sku": "TH-C02-SW-01",
+        "qty": 3
+      },
+      {
+        "sku": "TH-C03-SW-01",
+        "qty": 1
+      }
+    ],
+    "delivery": {
+      "method": "express",
+      "pickupPointId": "longyao"
+    },
+    "form": {
+      "recipient": "林小满",
+      "phone": "13800001234",
+      "address": "浙江省杭州市青岚镇龙窑路八号"
+    },
+    "note": "示例收件人、手机号、地址均为虚构演示数据"
+  },
+  "shots": [
+    {
+      "file": "01-catalog-desktop-1440x900.png",
+      "page": "catalog-desktop",
+      "title": "目录 · 桌面",
+      "route": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 338914,
+      "sha256": "686cba61ec1de4d63e7217ba1acd047329bf86ddbc91d4f465b012ebb1dd2273",
+      "source": "03-reference 生产构建的原生渲染截图；原创字体、原创陶器线稿与原创文案"
+    },
+    {
+      "file": "02-product-desktop-1440x900.png",
+      "page": "product-desktop",
+      "title": "云脚杯详情 · 桌面",
+      "route": "/product/yun-jiao-cup",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 296312,
+      "sha256": "96c7bdfae403c300945e93bb134933f3fef7e473d1755415d0f8e3af4c717652",
+      "source": "03-reference 生产构建的原生渲染截图；原创字体、原创陶器线稿与原创文案"
+    },
+    {
+      "file": "03-cart-desktop-1440x900.png",
+      "page": "cart-desktop",
+      "title": "购物袋 · 桌面",
+      "route": "/cart",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 143685,
+      "sha256": "39069f6eda958bc7bcc2c77e8956b7fb2d5d39cf0e6ac5c596332df1e441f7a0",
+      "source": "03-reference 生产构建的原生渲染截图；原创字体、原创陶器线稿与原创文案"
+    },
+    {
+      "file": "04-checkout-desktop-1440x900.png",
+      "page": "checkout-desktop",
+      "title": "结算 · 桌面（示例表单已填）",
+      "route": "/checkout",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bytes": 150669,
+      "sha256": "a903c840c4a4050251c7affe88207cab0aab4a116ddca50048aa1a71924ba1ca",
+      "source": "03-reference 生产构建的原生渲染截图；原创字体、原创陶器线稿与原创文案"
+    },
+    {
+      "file": "05-catalog-mobile-390x844.png",
+      "page": "catalog-mobile",
+      "title": "目录 · 手机",
+      "route": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 181256,
+      "sha256": "5638026f3ad475334628ed385bb8a784fbd3bd2ce3e9522595fbf1dd0b5fbef9",
+      "source": "03-reference 生产构建的原生渲染截图；原创字体、原创陶器线稿与原创文案"
+    },
+    {
+      "file": "06-product-mobile-390x844.png",
+      "page": "product-mobile",
+      "title": "松风杯详情 · 手机",
+      "route": "/product/song-feng-cup",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 139638,
+      "sha256": "e2d73780db7067b49258a0719c687dd6153512a7cf4e700f4d14eab7c0fe6fa3",
+      "source": "03-reference 生产构建的原生渲染截图；原创字体、原创陶器线稿与原创文案"
+    }
+  ]
+}

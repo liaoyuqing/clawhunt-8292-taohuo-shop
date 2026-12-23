@@ -1,0 +1,39 @@
+$ npm run e2e
+# cwd: <workspace>/03-reference
+# sanitized: workspace path prefix replaced by <workspace>/; ANSI color codes removed; no counts changed
+
+> taohuo-atelier-shop@1.0.0 e2e
+> playwright test
+
+node.exe : [WebServer] (node:24568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+所在位置 行:1 字符: 1
++ & "E:\nodejs/node.exe" "E:\nodejs/node_modules/npm/bin/npm-cli.js" ru ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:28652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 e2e\cart-pricing.spec.ts:4:1 › 详情页：售罄整器禁选并解释原因；可选器型切换四釉两规格，低库存与上限可见 (2.5s)
+  ok  2 e2e\cart-pricing.spec.ts:97:1 › 加购：同 SKU 合并、达到库存上限拒绝、localStorage 持久化、限购提示与移除/清空 (4.5s)
+  ok  3 e2e\cart-pricing.spec.ts:239:3 › 购物袋计价 1：2 件原价 ¥380.00 + 快递 ¥12 = ¥392.00；切自提免运 ¥380.00 (1.4s)
+  ok  4 e2e\cart-pricing.spec.ts:239:3 › 购物袋计价 2：3 件 9 折：¥328.50 − ¥32.85 = ¥295.65 + 运费 ¥12 = ¥307.65 (1.3s)
+  ok  5 e2e\cart-pricing.spec.ts:239:3 › 购物袋计价 3：4 件 9 折：¥437.50 − ¥43.75 = ¥393.75（低于 399）+ 快递 ¥12 = ¥405.75；自提 ¥393.75 (1.6s)
+  ok  6 e2e\cart-pricing.spec.ts:239:3 › 购物袋计价 4：5 件 85 折半分进位：¥547.50 − ¥82.12 = ¥465.38，满 399 快递免运 (1.3s)
+  ok  7 e2e\cart-pricing.spec.ts:239:3 › 购物袋计价 5：4 件跨器型 9 折：¥552.00 − ¥55.20 = ¥496.80，折后满 399 快递免运 (1.3s)
+  ok  8 e2e\cart-pricing.spec.ts:282:1 › 购物袋：全售罄 SKU 被非法注入时会被清出；空车引导回目录 (1.4s)
+  ok  9 e2e\catalog.spec.ts:8:1 › 目录：12 款器型 / 96 SKU，库存三态与整器售罄卡片可见 (1.5s)
+  ok 10 e2e\catalog.spec.ts:53:1 › 目录：搜索、多选釉色、排序、仅看有货同步 URL，刷新/回退/清空皆恢复状态 (2.5s)
+  ok 11 e2e\catalog.spec.ts:133:1 › 目录：深链恢复复合筛选，空结果给可用的清空与建议入口 (1.9s)
+  ok 12 e2e\checkout-order.spec.ts:20:1 › 结算校验：快递三项必填与手机/地址格式；自提免地址，取货人/手机必填且取货窑口有默认有效选项 (3.6s)
+  ok 13 e2e\checkout-order.spec.ts:97:1 › 快递下单：一次成单、逐 SKU 扣库、清空购物袋，确认页刷新保留，回退不回到结算表单且不二次成单 (2.0s)
+  ok 14 e2e\checkout-order.spec.ts:178:1 › 幂等：同一结算页连续 5 次 requestSubmit 只成立 1 单、只扣库 1 次 (1.5s)
+  ok 15 e2e\checkout-order.spec.ts:221:1 › 窑口自提：免运 ¥393.75，回车提交一次成单，确认页保留取货窑口与脱敏手机号 (1.6s)
+  ok 16 e2e\checkout-order.spec.ts:283:1 › 库存冲突：另一标签页扣减后提交，整单不成立、不扣库、购物袋保留；调整后按新数量一次成功 (2.7s)
+
+  16 passed (38.5s)
+EXIT=0
